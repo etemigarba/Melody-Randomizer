@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.audiophilia</groupId>
+    <artifactId>melody-randomizer</artifactId>
+    <version>1.0</version>
+    <packaging>jar</packaging>
+
+    <name>Melody Randomizer</name>
+    <description>Algorithmic melody generator with Swing GUI and audio playback</description>
+    <url>https://github.com/etemigarba/Melody-Randomizer</url>
+
+    <licenses>
+        <license>
+            <name>Proprietary - Etemi Joshua Garba</name>
+            <url>https://github.com/etemigarba/Melody-Randomizer/blob/main/LICENSE</url>
+        </license>
+    </licenses>
+
+    <developers>
+        <developer>
+            <id>etemigarba</id>
+            <name>Etemi Joshua Garba</name>
+            <email>info@audiophilia.net</email>
+            <organization>Audiophilia Records</organization>
+            <organizationUrl>http://www.audiophilia.net</organizationUrl>
+        </developer>
+    </developers>
+
+    <scm>
+        <connection>scm:git:https://github.com/etemigarba/Melody-Randomizer.git</connection>
+        <developerConnection>scm:git:https://github.com/etemigarba/Melody-Randomizer.git</developerConnection>
+        <url>https://github.com/etemigarba/Melody-Randomizer</url>
+    </scm>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.source>1.8</maven.compiler.source>
+        <maven.compiler.target>1.8</maven.compiler.target>
+        <mainClass>com.audiophilia.melodyrandomizer.MelodyRandomizerDesktop</mainClass>
+    </properties>
+
+    <dependencies>
+        <!-- Java Sound API is included in JDK -->
+        <!-- Swing/AWT are included in JDK -->
+
+        <!-- Quaqua Look & Feel (system-scoped, provided via lib/) -->
+        <dependency>
+            <groupId>com.randelshofer</groupId>
+            <artifactId>quaqua</artifactId>
+            <version>20230319</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/lib/quaqua.jar</systemPath>
+        </dependency>
+
+        <!-- Quaqua File Chooser -->
+        <dependency>
+            <groupId>com.randelshofer</groupId>
+            <artifactId>quaqua-filechooser</artifactId>
+            <version>20230319</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/lib/quaqua-filechooser.jar</systemPath>
+        </dependency>
+
+        <!-- Liquid Look & Feel (for Windows/Linux fallback) -->
+        <dependency>
+            <groupId>com.birosoft</groupId>
+            <artifactId>liquidlnf</artifactId>
+            <version>1.0</version>
+            <scope>system</scope>
+            <systemPath>${project.basedir}/lib/liquid.jar</systemPath>
+            <optional>true</optional>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+                <includes>
+                    <include>**/*</include>
+                </includes>
+            </resource>
+        </resources>
+
+        <plugins>
+            <!-- Compiler Plugin -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.11.0</version>
+                <configuration>
+                    <source>1.8</source>
+                    <target>1.8</target>
+                    <encoding>UTF-8</encoding>
+                </configuration>
+            </plugin>
+
+            <!-- Shade Plugin for executable JAR -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-shade-plugin</artifactId>
+                <version>3.5.1</version>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>shade</goal>
+                        </goals>
+                        <configuration>
+                            <transformers>
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                                    <mainClass>${mainClass}</mainClass>
+                                </transformer>
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.AppendingTransformer">
+                                    <resource>META-INF/services/javax.sound.sampled.spi.MixerProvider</resource>
+                                </transformer>
+                            </transformers>
+                            <filters>
+                                <filter>
+                                    <artifact>*:*</artifact>
+                                    <excludes>
+                                        <exclude>META-INF/*.SF</exclude>
+                                        <exclude>META-INF/*.DSA</exclude>
+                                        <exclude>META-INF/*.RSA</exclude>
+                                    </excludes>
+                                </filter>
+                            </filters>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- JAR Plugin (for non-shaded JAR) -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.3.0</version>
+                <configuration>
+                    <archive>
+                        <manifest>
+                            <mainClass>${mainClass}</mainClass>
+                            <addClasspath>true</addClasspath>
+                            <classpathPrefix>lib/</classpathPrefix>
+                        </manifest>
+                        <manifestEntries>
+                            <Class-Path>lib/quaqua.jar lib/quaqua-filechooser.jar</Class-Path>
+                        </manifestEntries>
+                    </archive>
+                </configuration>
+            </plugin>
+
+            <!-- Dependency Copy for lib/ -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <version>3.6.0</version>
+                <executions>
+                    <execution>
+                        <id>copy-dependencies</id>
+                        <phase>prepare-package</phase>
+                        <goals>
+                            <goal>copy-dependencies</goal>
+                        </goals>
+                        <configuration>
+                            <outputDirectory>${project.build.directory}/lib</outputDirectory>
+                            <includeScope>runtime</includeScope>
+                            <excludeScope>system</excludeScope>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- Assembly Plugin for distribution ZIP -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-assembly-plugin</artifactId>
+                <version>3.6.0</version>
+                <configuration>
+                    <descriptors>
+                        <descriptor>src/assembly/distribution.xml</descriptor>
+                    </descriptors>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>make-distribution</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>single</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- Javadoc Plugin -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <version>3.6.0</version>
+                <configuration>
+                    <source>1.8</source>
+                    <encoding>UTF-8</encoding>
+                    <charset>UTF-8</charset>
+                    <docencoding>UTF-8</docencoding>
+                    <windowtitle>Melody Randomizer 1.0 API</windowtitle>
+                    <doctitle>Melody Randomizer 1.0 API Reference</doctitle>
+                    <header>Melody Randomizer 1.0</header>
+                    <footer>Copyright (c) 2005-2007 Etemi Joshua Garba</footer>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+    <profiles>
+        <profile>
+            <id>mac</id>
+            <activation>
+                <os>
+                    <family>mac</family>
+                </os>
+            </activation>
+            <properties>
+                <quaqua.natives>${project.basedir}/lib/libquaqua.jnilib</quaqua.natives>
+            </properties>
+        </profile>
+    </profiles>
+</project>

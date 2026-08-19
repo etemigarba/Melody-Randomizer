@@ -1,0 +1,8 @@
+//the playing note is identified by a green background
+JTextField tempTF = (JTextField)sequencerVector.get(sequencerIndex);
+Color defaultColor = tempTF.getBackground();
+tempTF.setBackground(Color.GREEN);
+//System.out.println("tempTF.setText: "+tempTF.getText());
+
+//reset the default color
+tempTF.setBackground(defaultColor);

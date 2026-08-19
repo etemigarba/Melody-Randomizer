@@ -1,0 +1,1 @@
+Melody Randomizer 1.0 — Java Swing app for algorithmic melody generation in 12 major scales. 16-step sequencer with real-time WAV playback, density/tempo/volume/humanize controls, session serialization (.mel), text export, Quaqua/Liquid LAF. Copyright © 2005–2007 Etemi Joshua Garba. Explicit permission required for adoption/modification.

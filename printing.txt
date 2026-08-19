@@ -1,0 +1,318 @@
+public void printNow(){
+    
+text += "Manipulating raw fonts would be too complicated to render paragraphs of ";
+          text += "text. Trying to write an algorithm to fully justify text using ";         
+          text += "proportional fonts is not trivial. Adding support for international ";    
+          text += "characters adds to the complexity. That's why we will use the ";         
+ 
+//creating the array of images...
+img2 = new Image[printImageVector.size()];          
+for(int i=0; i<printImageVector.size();i++){
+    img2[i] = Toolkit.getDefaultToolkit().getImage(printImageVector.get(i)+"");
+    System.out.println("source"+img2[i].getSource());
+
+int imageWidth = img2[i].getWidth(null);
+System.out.println("imageWidth array= "+imageWidth);
+
+int imageHeight = img2[i].getHeight(null);
+System.out.println("imageHeight array= "+imageHeight);
+
+}//end for
+
+Box printDialogBox =new Box(BoxLayout.Y_AXIS);
+
+
+printDialogBox.add(new JLabel("   "));
+includeReviewDateCB = new Checkbox(interfaceString[140]);
+includeReviewDateCB.addItemListener(this);
+printDialogBox.add(includeReviewDateCB);
+
+printDialogBox.add(new JLabel("   "));
+includePerforationCB = new Checkbox(interfaceString[141]);
+includePerforationCB.addItemListener(this);
+printDialogBox.add(includePerforationCB);
+
+printDialogBox.add(new JLabel("                                                 "));
+Box buttonBox = new Box(BoxLayout.X_AXIS);
+printDialogBox.add(buttonBox);
+
+
+buttonBox = new Box(BoxLayout.X_AXIS);
+printDialogBox.add(buttonBox);
+
+
+JButton choosePrinterButton = new JButton("  "+interfaceString[142]+"  ");
+choosePrinterButton.addActionListener(this);
+choosePrinterButton.setActionCommand("chooseprinter");
+buttonBox.add(choosePrinterButton);
+
+printDialogBox.add(new JLabel("   "));
+
+buttonBox = new Box(BoxLayout.X_AXIS);
+printDialogBox.add(buttonBox);
+
+JButton helpButton = new JButton("            "+interfaceString[7]+"           ");
+//buttonBox.add(helpButton);
+
+
+
+/*JButton choosePrinterButton = new JButton(interfaceString[142]);
+choosePrinterButton.addActionListener(this);
+choosePrinterButton.setActionCommand("chooseprinter");
+buttonBox.add(choosePrinterButton);
+
+buttonBox.add(new JLabel("   "));
+JButton helpButton = new JButton(interfaceString[7]);
+buttonBox.add(helpButton);
+*/
+
+  //create a confirmation dialog...
+int returnValue = JOptionPane.CANCEL_OPTION;
+
+
+if(!reversePage){
+while(returnValue !=0){
+returnValue = printDialog.showConfirmDialog(this,printDialogBox, interfaceString[139], JOptionPane.OK_CANCEL_OPTION);
+
+System.out.println("returnValue ="+returnValue);
+
+if(returnValue ==0){
+    System.out.println("printer name ="+printerJob);
+    printerJob.setPrintable(this);
+    
+      try {
+        oddPage = 0;
+        printerJob.print();
+        System.out.println("Front Page Printed");
+       
+        } catch (PrinterException e) {
+        e.printStackTrace();
+      }//end catch
+    
+}//end if
+else{
+returnValue = 0;
+System.out.println("returnValue ="+returnValue);
+}//end if
+
+}//end while
+}//end if
+
+    
+}//end method printNow
+
+
+
+
+
+
+
+
+public int print(Graphics g, PageFormat pf, int pageIndex) throws PrinterException {
+    //img = Toolkit.getDefaultToolkit().getImage("sand.jpg");  
+     System.out.println("number of copies ="+printerJob.getCopies());
+     System.out.println("pageIndex ="+pageIndex);
+    
+    
+    if (pageIndex >=numberOfPages) {
+      return Printable.NO_SUCH_PAGE;
+    }//end if
+
+    // Translate coordiantes to drawable area
+    g.translate((int) pf.getImageableX(), (int) pf.getImageableY());
+    Graphics2D g2d = (Graphics2D)g;
+
+int pageWidth = (int)pf.getImageableWidth();
+int pageHeight = (int)pf.getImageableHeight();
+//int imageWidth = img.getWidth(this);
+//int imageHeight = img.getHeight(this);
+
+if(!reversePage){//print the front page
+
+int maxNumber = 2*printVectorSize +(8 - remainder);
+int checkOdd1 = 0;
+
+for(int i=0; i<4;i++){
+
+int yInc = i*160;
+
+verseIndexFrontPage = verseIndexFrontPage +1;
+System.out.println("verseIndexFrontPage = "+verseIndexFrontPage);
+
+//printVectorIndexFrontPage = (verseIndexFrontPage) - 8*oddPage;
+printVectorIndexFrontPage = printVectorIndexFrontPage +1;
+System.out.println("printVectorIndexFrontPage  = "+printVectorIndexFrontPage );
+//System.out.println("printVectorSize = "+printVectorSize);
+
+//printVectorSize
+checkOdd1 = oddPage%2;
+if(verseIndexFrontPage <maxNumber && (checkOdd1 ==1)){
+
+if(includeReviewDateCB.getState()){
+g2d.drawString(printTopicVector.get(printVectorIndexFrontPage)+"                    "+printReviewDateVector.get(printVectorIndexFrontPage),0,10+yInc);  
+}//end if
+else{
+g2d.drawString(""+printTopicVector.get(printVectorIndexFrontPage),0,10+yInc);  
+}//end else
+
+g2d.drawLine(0,12+yInc,pageWidth/2-9,12+yInc);
+
+//g2d.drawString("Man's opinion"+printVectorIndexFrontPage ,0,25+yInc);  
+printText(g2d, interfaceString[80]+": "+printMansOpinionVector.get(printVectorIndexFrontPage), pageWidth/4+pageWidth/16, 0,25+yInc);
+
+startPosition = pageWidth/4+pageWidth/16;
+img = Toolkit.getDefaultToolkit().getImage(printImageVector.get(printVectorIndexFrontPage)+"");  
+
+int imageWidth = img.getWidth(null);
+System.out.println("imageWidth = "+imageWidth);
+
+int imageHeight = img.getHeight(null);
+System.out.println("imageHeight = "+imageHeight);
+
+//g2d.drawImage(img,startPosition,40+yInc,40, 40, this);
+//g2d.drawImage(img,startPosition,40+yInc,imageWidth/4, imageHeight/4, this);
+g2d.drawImage(img2[printVectorIndexFrontPage],startPosition,40+yInc,imageWidth/4, imageHeight/4, this);
+
+//img.flush();
+//System.gc();
+
+g2d.drawLine(0,120+yInc,pageWidth/2-9,120+yInc);
+g2d.drawString("Walking Bible www.walkingbible.com",0,135+yInc);  
+
+if(includePerforationCB.getState()){
+float [] dashLines = {5,10};
+g2d.setStroke(new BasicStroke(1,BasicStroke.CAP_BUTT,BasicStroke.JOIN_BEVEL,10,dashLines,0));
+g2d.draw(new Line2D.Double(0,145+yInc,pageWidth,145+yInc));
+g2d.setStroke(new BasicStroke());//set the default stroke
+}//end if
+
+}//end if
+
+verseIndexFrontPage =  verseIndexFrontPage +1;
+System.out.println("verseIndexFrontPage = "+verseIndexFrontPage);
+//printVectorIndexFrontPage = (verseIndexFrontPage) - 8*oddPage;
+printVectorIndexFrontPage = printVectorIndexFrontPage +1;
+
+System.out.println("printVectorIndexFrontPage  = "+printVectorIndexFrontPage );
+//System.out.println("printVectorSize = "+printVectorSize);
+
+if(verseIndexFrontPage < maxNumber  && (checkOdd1 ==1)){
+
+//g2d.drawString("TOPIC"+"                    Review Date",pageWidth/2+9,10+yInc);  
+
+if(includeReviewDateCB.getState()){
+g2d.drawString(printTopicVector.get(printVectorIndexFrontPage)+"                    "+printReviewDateVector.get(printVectorIndexFrontPage),pageWidth/2+9,10+yInc);  
+}//end if
+else{
+g2d.drawString(""+printTopicVector.get(printVectorIndexFrontPage),pageWidth/2+9,10+yInc);  
+}//end else
+
+
+g2d.drawLine(pageWidth/2+9,12+yInc,pageWidth,12+yInc);
+
+//g2d.drawString("Man's opinion"+printVectorIndexFrontPage ,pageWidth/2+9,25+yInc);  
+printText(g2d, interfaceString[80]+": "+printMansOpinionVector.get(printVectorIndexFrontPage), pageWidth/4+pageWidth/16, pageWidth/2+9,25+yInc);
+
+startPosition = pageWidth/2+pageWidth/4+pageWidth/16+9;
+Image img = Toolkit.getDefaultToolkit().getImage(printImageVector.get(printVectorIndexFrontPage)+"");  
+int imageWidth = img.getWidth(null);
+System.out.println("imageWidth = "+imageWidth);
+
+int imageHeight = img.getHeight(null);
+System.out.println("imageHeight = "+imageHeight);
+
+g2d.drawImage(img2[printVectorIndexFrontPage],startPosition,40+yInc,imageWidth/4, imageHeight/4, this);
+//img.flush();
+
+g2d.drawLine(pageWidth/2+9,120+yInc,pageWidth,120+yInc);
+g2d.drawString("Walking Bible www.walkingbible.com",pageWidth/2+9,135+yInc);  
+}//end if
+
+
+//printOnce = true;
+}//end for (i)
+
+if(checkOdd1 !=1){
+printVectorIndexFrontPage = printVectorIndexFrontPage - 8;
+}//end if
+
+System.gc();
+
+}//end if
+else{                       //print the reverse page 
+
+int maxNumber = 2*printVectorSize +(8 - remainder);
+int checkOdd2 = 0;
+
+for(int i=0; i<4;i++){
+int yInc = i*160;
+
+//printVectorSize
+checkOdd2 = oddPage%2;
+
+verseIndexReversePage =  verseIndexReversePage +1;
+System.out.println("verseIndexReversePage = "+verseIndexReversePage);
+printVectorIndexReversePage = printVectorIndexReversePage +1;
+
+System.out.println("printVectorIndexReversePage  = "+printVectorIndexReversePage );
+//System.out.println("printVectorSize = "+printVectorSize);
+
+if(verseIndexReversePage < maxNumber  && (checkOdd2 ==1)){
+g2d.drawString(printTopicVector.get(printVectorIndexReversePage)+"              "+printReferenceVector.get(printVectorIndexReversePage),pageWidth/2+9,10+yInc);  
+g2d.drawLine(pageWidth/2+9,12+yInc,pageWidth,12+yInc);
+
+//g2d.drawString("Text"+printVectorIndexReversePage ,pageWidth/2+9,25+yInc);  
+printText(g2d, ""+printTextVector.get(printVectorIndexReversePage), pageWidth/2-9, pageWidth/2+9,25+yInc);
+
+//startPosition = pageWidth/2+pageWidth/4+pageWidth/16;
+//g2d.drawImage(img,startPosition,40+yInc,imageWidth/4, imageHeight/4, this);
+
+g2d.drawLine(pageWidth/2+9,120+yInc,pageWidth,120+yInc);
+g2d.drawString(""+printReferenceVector.get(printVectorIndexReversePage),pageWidth/2+9,135+yInc);  
+}//end if
+
+verseIndexReversePage = verseIndexReversePage +1;
+System.out.println("verseIndexReversePage = "+verseIndexReversePage);
+
+printVectorIndexReversePage = printVectorIndexReversePage +1;
+System.out.println("printVectorIndexReversePage  = "+printVectorIndexReversePage );
+
+
+if(verseIndexReversePage <maxNumber && (checkOdd2 ==1)){
+//g2d.drawString("Topic       Reference",0,10+yInc);  
+g2d.drawString(printTopicVector.get(printVectorIndexReversePage)+"              "+printReferenceVector.get(printVectorIndexReversePage),0,10+yInc);  
+g2d.drawLine(0,12+yInc,pageWidth/2-9,12+yInc);
+
+//g2d.drawString("Text"+printVectorIndexReversePage ,0,25+yInc);  
+printText(g2d, ""+printTextVector.get(printVectorIndexReversePage), pageWidth/2-9,0,25+yInc);
+
+//startPosition = pageWidth/4+pageWidth/16;
+//g2d.drawImage(img,startPosition,40+yInc,imageWidth/4, imageHeight/4, this);
+
+g2d.drawLine(0,120+yInc,pageWidth/2-9,120+yInc);
+g2d.drawString(""+printReferenceVector.get(printVectorIndexReversePage),0,135+yInc);  
+}//end if
+
+//System.gc();
+}//end for(i)
+
+if(checkOdd2 !=1){
+printVectorIndexReversePage = printVectorIndexReversePage - 8;
+}//end iff
+
+
+//reversePage = false;
+System.gc();
+
+}//end else
+
+oddPage = oddPage +1;
+//int rem = oddpage 
+//if(){
+
+//}//end if
+
+return Printable.PAGE_EXISTS;
+}//end print method 
+
+

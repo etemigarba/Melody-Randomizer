@@ -1,0 +1,26 @@
+/**
+* An inner class for melody file type filtering
+*/
+
+// this is an inner class for file filtering
+public class MelodyFileFormats extends FileFilter{
+
+// return true if it is a database file
+public boolean accept(File f){
+  if(f.isDirectory())
+  return true;
+
+  String filePath = f.getPath().toLowerCase();
+
+  if(filePath.endsWith(".mel"))
+  return true;  
+
+return false;
+}//end accept method 
+
+//return file description
+public String getDescription(){
+return "Melody Files(*.mel)";
+}//end getDescription
+}//end MelodyFileFormats class
+

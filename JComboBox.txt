@@ -1,0 +1,15 @@
+JComboBox endYearComboBox = new JComboBox();
+for(int i=2003;i<=2040;i++){
+endYearComboBox.addItem(i+"");
+}//end for...
+endTimeIBox.add(endYearComboBox);
+
+public void itemStateChanged(ItemEvent ie){
+
+String selectionMethod = (String)ie.getItem();
+
+if(selectionMethod.equals(interfaceString[79]) ){
+}//end if...
+}//end method itemStateChanged
+
+endDayComboBox.getSelectedItem()

@@ -1,0 +1,122 @@
+//*** Menu Bar Components *******
+JMenuBar mBar = new JMenuBar();
+mBar.setBackground(frameBackground);
+setJMenuBar(mBar);
+
+JMenu mFile = new JMenu(interfaceString[32]);
+mFile.setBackground(frameBackground);
+mBar.add(mFile);
+
+JMenu mOptions = new JMenu(interfaceString[34]);
+mOptions.setBackground(frameBackground);
+mBar.add(mOptions);
+
+JMenu mHelp = new JMenu(interfaceString[7]);
+//mBar.setHelpMenu(mHelp);
+mHelp.setBackground(frameBackground);
+mBar.add(mHelp);
+
+
+//*** Menu Item Components & Action Listeners *******
+JMenuItem  saveSettings = new JMenuItem(interfaceString[35],KeyEvent.VK_S);
+saveSettings.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_S, ActionEvent.CTRL_MASK));
+saveSettings.setBackground(frameBackground);
+mFile.add(saveSettings);
+saveSettings.addActionListener(this);
+saveSettings.setActionCommand("savesettings");
+
+
+JMenuItem  backupSettings = new JMenuItem(interfaceString[36],KeyEvent.VK_B);
+backupSettings.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_B, ActionEvent.CTRL_MASK));
+backupSettings.setBackground(frameBackground);
+backupSettings.addActionListener(this);
+backupSettings.setActionCommand("backup");
+mFile.add(backupSettings);
+
+
+JMenuItem  restoreSettings = new JMenuItem(interfaceString[37],KeyEvent.VK_R);
+restoreSettings.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_R, ActionEvent.CTRL_MASK));
+restoreSettings.setBackground(frameBackground);
+restoreSettings.addActionListener(this);
+restoreSettings.setActionCommand("restore");
+mFile.add(restoreSettings);
+
+printMenu = new JMenuItem(interfaceString[38]+"...",KeyEvent.VK_P);
+printMenu.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_P, ActionEvent.CTRL_MASK));
+printMenu.setBackground(frameBackground);
+mFile.add(printMenu);
+printMenu.addActionListener(this);
+printMenu.setActionCommand("printmain");
+printMenu.setEnabled(false);
+
+mFile.add(new JSeparator());
+
+JMenuItem  exit = new JMenuItem(interfaceString[39],KeyEvent.VK_X);
+exit.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_F4, ActionEvent.ALT_MASK));
+exit.setBackground(frameBackground);
+mFile.add(exit);
+exit.addActionListener(this);
+exit.setActionCommand("exit");
+
+
+JMenuItem  copyMenuItem = new JMenuItem(interfaceString[50],KeyEvent.VK_C);
+copyMenuItem.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_C, ActionEvent.CTRL_MASK));
+copyMenuItem.setBackground(frameBackground);
+mEdit.add(copyMenuItem);
+copyMenuItem.addActionListener(this);
+copyMenuItem.setActionCommand("copy");
+
+JMenuItem  selectAll = new JMenuItem(interfaceString[53],KeyEvent.VK_A);
+selectAll.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_A, ActionEvent.CTRL_MASK));
+selectAll.setBackground(frameBackground);
+mEdit.add(selectAll);
+selectAll.addActionListener(this);
+selectAll.setActionCommand("selectall");
+
+
+JMenuItem  searchVerse = new JMenuItem(interfaceString[54],KeyEvent.VK_S);
+searchVerse.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_F, ActionEvent.CTRL_MASK));
+searchVerse.setBackground(frameBackground);
+mEdit.add(searchVerse);
+searchVerse.addActionListener(this);
+searchVerse.setActionCommand("searchverse");
+
+
+confirmVerse = new JCheckBoxMenuItem(interfaceString[66],true);
+confirmVerse.setMnemonic(KeyEvent.VK_C);
+confirmVerse.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_N, ActionEvent.CTRL_MASK));
+confirmVerse.setBackground(frameBackground);
+mOptions.add(confirmVerse);
+confirmVerse.addItemListener(this); 
+
+
+JMenuItem  contents = new JMenuItem(interfaceString[67],KeyEvent.VK_C);
+contents.setAccelerator(KeyStroke.getKeyStroke("F1"));
+contents.setBackground(frameBackground);
+mHelp.add(contents);
+contents.addActionListener(this);
+contents.setActionCommand("contents");
+
+
+JMenuItem  faqs = new JMenuItem(interfaceString[69],KeyEvent.VK_F);
+faqs.setAccelerator(KeyStroke.getKeyStroke("F2"));
+faqs.setBackground(frameBackground);
+faqs.addActionListener(this);
+faqs.setActionCommand("faqs");
+mHelp.add(faqs);
+
+JMenuItem  hotKeys = new JMenuItem(interfaceString[68],KeyEvent.VK_K);
+hotKeys.setBackground(frameBackground);
+hotKeys.addActionListener(this);
+hotKeys.setActionCommand("hotkeys");
+mHelp.add(hotKeys);
+
+
+mHelp.add(new JSeparator());
+
+JMenuItem  about = new JMenuItem(interfaceString[70]+"...");
+about.setBackground(frameBackground);
+about.addActionListener(this);
+about.setActionCommand("about");
+mHelp.add(about);
+

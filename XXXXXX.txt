@@ -1,0 +1,46 @@
+
+String filename = notePlaying+".wav";
+//System.out.println("filename: "+filename);
+
+
+Clip newClip = loadAudioClips(filename);
+//System.out.println("newClip "+newClip);
+
+//System.out.println("notePlayin: "+notePlaying);
+getSliderValues();
+gainControl = (FloatControl)newClip.getControl(FloatControl.Type.MASTER_GAIN);
+System.out.println("gainControl_1: "+gainControl);
+
+
+// '%' limits size to humanizeValue:
+randomHumaniser = new Random();
+int humanizeValue2 = randomHumaniser.nextInt() % humanizeValue;
+System.out.println("humanizeValue2: "+humanizeValue2);
+
+int resultantGain = humanizeValue2+gainValue;
+System.out.println("resultantGain: "+resultantGain);
+
+gainControl.setValue(resultantGain);
+System.out.println("gainControl_2: "+gainControl);
+
+Thread curThread = Thread.currentThread(); 
+curThread.setPriority(Thread.MIN_PRIORITY);
+curThread.interrupt();
+
+/*
+//NoteBeingPlayed(int playingNoteIndex, boolean playingNoteColor)
+NoteBeingPlayed p = new NoteBeingPlayed(sequencerIndex,true);
+System.out.println("p: "+p);
+p.setPriority(Thread.MAX_PRIORITY);
+p.start();
+*/
+
+newClip.start();
+tempo(selectedTempo);
+
+/*p = new NoteBeingPlayed(sequencerIndex,false);
+System.out.println("p: "+p);
+p.setPriority(Thread.MAX_PRIORITY);
+p.start();
+*/
+sequencerIndex = sequencerIndex +1;

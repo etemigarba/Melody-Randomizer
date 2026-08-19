@@ -1,0 +1,18 @@
+if(takeAction.equals("loadmelody")){
+
+chosenDatabaseFileName = loadDatabaseFile(this,"Title", ".\\", "*.mel");
+System.out.println("chosenDatabaseFileName: "+chosenDatabaseFileName); 
+
+System.out.println("takeAction: "+takeAction); 
+}//end if...
+
+
+//a method for loading(opening) the melody file....
+public String loadDatabaseFile(Frame f, String title, String defDir, String fileType) {
+     FileDialog fd = new FileDialog(f, title, FileDialog.LOAD);
+     fd.setFile(fileType);
+     fd.setDirectory(defDir);
+     fd.setLocation(50, 50);
+     fd.show();
+     return fd.getFile();
+}//end method loadDatabaseFile...

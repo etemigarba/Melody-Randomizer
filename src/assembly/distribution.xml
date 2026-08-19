@@ -1,0 +1,122 @@
+<assembly xmlns="http://maven.apache.org/ASSEMBLY/2.1.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/ASSEMBLY/2.1.0 http://maven.apache.org/xsd/assembly-2.1.0.xsd">
+    <id>dist</id>
+    <formats>
+        <format>zip</format>
+    </formats>
+    <includeBaseDirectory>true</includeBaseDirectory>
+    <baseDirectory>melody-randomizer-${project.version}</baseDirectory>
+
+    <!-- Executable JAR -->
+    <fileSets>
+        <fileSet>
+            <directory>${project.build.directory}</directory>
+            <outputDirectory>/</outputDirectory>
+            <includes>
+                <include>melody-randomizer-${project.version}-shaded.jar</include>
+            </includes>
+            <filtered>false</filtered>
+            <fileMode>0644</fileMode>
+        </fileSet>
+
+        <!-- Standard JAR -->
+        <fileSet>
+            <directory>${project.build.directory}</directory>
+            <outputDirectory>/</outputDirectory>
+            <includes>
+                <include>melody-randomizer-${project.version}.jar</include>
+            </includes>
+            <filtered>false</filtered>
+            <fileMode>0644</fileMode>
+        </fileSet>
+
+        <!-- Libraries -->
+        <fileSet>
+            <directory>${project.build.directory}/lib</directory>
+            <outputDirectory>/lib</outputDirectory>
+            <includes>
+                <include>*.jar</include>
+            </includes>
+            <filtered>false</filtered>
+            <fileMode>0644</fileMode>
+        </fileSet>
+
+        <!-- Native libraries -->
+        <fileSet>
+            <directory>${project.basedir}/lib</directory>
+            <outputDirectory>/lib</outputDirectory>
+            <includes>
+                <include>*.jnilib</include>
+                <include>*.dll</include>
+                <include>*.so</include>
+                <include>*.dylib</include>
+            </includes>
+            <filtered>false</filtered>
+            <fileMode>0644</fileMode>
+        </fileSet>
+
+        <!-- Resources (help, default session) -->
+        <fileSet>
+            <directory>${project.basedir}/src/main/resources</directory>
+            <outputDirectory>/resources</outputDirectory>
+            <includes>
+                <include>*.htm</include>
+                <include>*.mel</include>
+                <include>*.bmp</include>
+            </includes>
+            <filtered>false</filtered>
+            <fileMode>0644</fileMode>
+        </fileSet>
+
+        <!-- Scripts -->
+        <fileSet>
+            <directory>${project.basedir}/scripts</directory>
+            <outputDirectory>/scripts</outputDirectory>
+            <includes>
+                <include>generate-assets.sh</include>
+                <include>generate-assets.bat</include>
+            </includes>
+            <filtered>false</filtered>
+            <fileMode>0755</fileMode>
+        </fileSet>
+
+        <!-- Documentation -->
+        <fileSet>
+            <directory>${project.basedir}/docs</directory>
+            <outputDirectory>/docs</outputDirectory>
+            <includes>
+                <include>*.md</include>
+            </includes>
+            <filtered>false</filtered>
+            <fileMode>0644</fileMode>
+        </fileSet>
+
+        <!-- Root files -->
+        <fileSet>
+            <directory>${project.basedir}</directory>
+            <outputDirectory>/</outputDirectory>
+            <includes>
+                <include>README.md</include>
+                <include>LICENSE</include>
+                <include>CONTRIBUTING.md</include>
+                <include>CHANGELOG.md</include>
+            </includes>
+            <filtered>false</filtered>
+            <fileMode>0644</fileMode>
+        </fileSet>
+    </fileSets>
+
+    <!-- Create empty audio directory for user samples -->
+    <fileSets>
+        <fileSet>
+            <directory>${project.basedir}/src/main/resources/audio</directory>
+            <outputDirectory>/resources/audio</outputDirectory>
+            <includes>
+                <include>README.txt</include>
+            </includes>
+            <filtered>false</filtered>
+            <fileMode>0644</fileMode>
+        </fileSet>
+    </fileSets>
+</assembly>

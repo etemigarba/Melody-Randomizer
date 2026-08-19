@@ -1,0 +1,79 @@
+# Compiled class files
+*.class
+
+# Maven target directory
+target/
+
+# IDE files
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.project
+.classpath
+.settings/
+
+# OS files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Log files
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+*~
+
+# Backup files
+*.bak
+*.backup
+Backup/
+
+# JAR files (except in lib/)
+*.jar
+!lib/*.jar
+
+# Native libraries
+*.jnilib
+*.dll
+*.so
+*.dylib
+!lib/*.jnilib
+
+# Distribution packages
+*.zip
+*.tar.gz
+*.tar.bz2
+
+# Audio files (large, not committed)
+*.wav
+*.aiff
+*.au
+src/main/resources/audio/*.wav
+
+# Local configuration
+local.properties
+build.properties
+
+# Eclipse
+bin/
+
+# NetBeans
+nbproject/private/
+build/
+dist/
+nbbuild/
+nbdist/
+.nb-gradle/
+
+# IntelliJ
+out/
+*.iml
+
+# VS Code
+.vscode/launch.json
+.vscode/tasks.json

@@ -1,0 +1,15 @@
+public JSlider feedbackSlider;
+
+feedbackSlider = new JSlider(JSlider.VERTICAL,minimumVolume,maximumVolume,initVolume);
+feedbackSlider.setMajorTickSpacing(1);
+feedbackSlider.setPaintLabels(true); 
+add(feedbackSlider);
+//feedbackSlider.addChangeListener(this); 
+
+public void stateChanged(ChangeEvent ce){
+JSlider js = (JSlider)ce.getSource();
+if(!js.getValueIsAdjusting()&& playing==1){
+feedbackValue = js.getValue();
+gainControl.setValue(feedbackValue);
+}//if
+}//stateChanged

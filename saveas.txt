@@ -1,0 +1,26 @@
+if(takeAction.equals("saveas")){
+     try{
+    FileDialog saveAsFileDialog = new FileDialog(this,"Save As...",FileDialog.SAVE);
+    saveAsFileDialog.setVisible(true);
+    
+    if(saveAsFileDialog.getFile()!=null){
+    File melodyFile = new File(saveAsFileDialog.getDirectory(),saveAsFileDialog.getFile());
+    System.out.print(melodyFile);
+    
+    /*
+    FileWriter fw = new FileWriter(melodyFile);
+    String source = melodyTextArea.getSelectedText();
+    fw.write(source);
+    fw.close();
+    */
+
+    }//end if...
+    else{
+    System.out.print(saveAsFileDialog);
+    }//end else...
+    }//end try...
+    catch(Exception e){System.out.print(e);}//end catch...
+
+}//end if...
+
+

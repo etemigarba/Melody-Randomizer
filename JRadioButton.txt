@@ -1,0 +1,25 @@
+JRadioButton searchByKeyword = new JRadioButton(interfaceString[57],true);
+searchByKeyword.addActionListener(this);
+searchByKeyword.setActionCommand("keyword");
+searchByKeyword.setBackground(frameBackground);
+searchCriteriaBox.add(searchByKeyword); 
+
+JRadioButton searchByPhraseOr = new JRadioButton(interfaceString[58]);
+searchByPhraseOr.addActionListener(this);
+searchByPhraseOr.setActionCommand("phraseor");
+searchByPhraseOr.setBackground(frameBackground);
+searchCriteriaBox.add(searchByPhraseOr); 
+
+JRadioButton searchByPhraseAnd = new JRadioButton(interfaceString[59]);
+searchByPhraseAnd.addActionListener(this);
+searchByPhraseAnd.setActionCommand("phraseand");
+searchByPhraseAnd.setBackground(frameBackground);
+searchCriteriaBox.add(searchByPhraseAnd); 
+
+//***
+ButtonGroup bg = new ButtonGroup();
+bg.add(searchByKeyword);
+bg.add(searchByPhraseOr);
+bg.add(searchByPhraseAnd);
+//***
+

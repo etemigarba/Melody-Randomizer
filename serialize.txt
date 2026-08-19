@@ -1,0 +1,179 @@
+//create a serializing method...
+public void serializer(Object objectToSerialize, String fileNameStr){
+File fileName = new File(fileNameStr);
+try{
+ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(fileName));
+out.reset();
+out.writeObject(objectToSerialize);
+out.flush();
+out.close();
+}//end try
+catch(Exception e){
+System.out.println("Error "+e);
+successfulSerialization = false;
+JOptionPane.showMessageDialog(this, e+"!",JOptionPane.ERROR_MESSAGE);
+}//end catch...
+}//end serializer method... 
+
+
+//create a deserializing method...
+public Object deserializer(String fileNameStr){
+File fileName = new File(fileNameStr);
+Object obj = null;
+try{
+ObjectInputStream in = new ObjectInputStream(new FileInputStream(fileName)); 
+obj = in.readObject();
+}//end try
+catch(Exception e){
+System.out.println("Error "+e);
+
+successfulDeserialization = false;
+JOptionPane.showMessageDialog(this, e+"!",JOptionPane.ERROR_MESSAGE);
+
+}//end catch...
+return obj;
+}//end deserializer method...
+
+public Vector saveMelodyLine(){
+Vector melodyVector = new Vector();
+
+//save the sequencer settings...0
+melodyVector.add(sequencerVector);
+
+//save the melody line...1
+melodyVector.add(strMelody);
+
+//save number of bars...2
+melodyVector.add(numberOfBars);
+
+//save number of rests...3
+melodyVector.add(numberOfRests);
+
+//save selected Scale Note...4
+melodyVector.add(selectedScaleNote);
+
+//save selected Scale type...5
+melodyVector.add(selectedScaleType);
+
+//save tonic Octave Value...6
+melodyVector.add(tonicOctaveValue);
+
+//save octave Range Value...7
+melodyVector.add(octaveRangeValue);
+
+//save selected Instrument...8
+melodyVector.add(selectedInstrument);
+
+//save selected Meter...9
+melodyVector.add(selectedMeter);
+
+//save gain Value...10
+melodyVector.add(gainValue);
+
+//save humanize Value...11
+melodyVector.add(humanizeValue);
+
+//save density...12
+melodyVector.add(density);
+
+//save selectedTempo...13
+melodyVector.add(selectedTempo);
+
+return melodyVector;
+}//end method saveMelodyLine
+
+
+public void loadMelodyLine(Vector melodyVector){
+
+//load the sequencer settings...0
+sequencerVector = (Vector)melodyVector.get(0);
+
+
+//load the melody line...1
+strMelody = (String)melodyVector.get(1);
+
+//load number of bars...2
+numberOfBars = (int)melodyVector.get(2);
+barComboBox.setSelectedItem(numberOfBars+""); 
+
+//load number of rests...3
+numberOfRests = (int)melodyVector.get(3);
+
+
+//load selected Scale Note...4
+selectedScaleNote = (String)melodyVector.get(4);
+keyComboBox.setSelectedItem(selectedScaleNote); 
+
+//load selected Scale type...5
+selectedScaleType = (String)melodyVector.get(5);
+majorScale.setSelected(true);
+
+//load tonic Octave Value...6
+tonicOctaveValue = (int)melodyVector.get(6);
+tonicOctaveComboBox.setSelectedItem(tonicOctaveValue+""); 
+
+
+//load octave Range Value...7
+octaveRangeValue = (int)melodyVector.get(7);
+octaveRangeComboBox.setSelectedItem(octaveRangeValue+""); 
+
+
+//load selected Instrument...8
+selectedInstrument = (String)melodyVector.get(8);
+instrumentComboBox.setSelectedItem(selectedInstrument); 
+
+
+//load selected Meter...9
+selectedMeter = (String)melodyVector.get(9);
+meterComboBox..setSelectedItem(selectedMeter); 
+
+
+//load gain Value...10
+gainValue = (int)melodyVector.get(10);
+volumeSlider.setValue(gainValue);
+
+//load humanize Value...11
+humanizeValue = (int)melodyVector.get(11);
+humanizeSlider.setValue(humanizeValue);
+
+//load density...12
+density = (int)melodyVector.get(12);
+densitySlider.setValue(density);
+
+//load selectedTempo...13
+selectedTempo = (long)melodyVector.get(13);
+tempoSlider.setValue(selectedTempo);
+
+melodiesGenerator();
+}//end method loadMelodyLine
+
+
+
+
+public JTextArea saveMelodyAsText(){
+
+JTextArea saveAsTextTA = new JTextArea();
+ 
+saveAsTextTA.append("Melody Line: "+strMelody); 
+saveAsTextTA.append("Number Of Bars: "+numberOfBars); 
+saveAsTextTA.append("Scale Note: "+selectedScaleNote); 
+saveAsTextTA.append("Scale Type: "+selectedScaleType); 
+saveAsTextTA.append("Tonic Octave Value: "+tonicOctaveValue); 
+saveAsTextTA.append("Octave Range Value: "+octaveRangeValue); 
+saveAsTextTA.append("Instrument: "+selectedInstrument); 
+saveAsTextTA.append("Meter: "+selectedMeter); 
+saveAsTextTA.append("Volume: "+gainValue); 
+saveAsTextTA.append("Humanize Value: "+humanizeValue); 
+saveAsTextTA.append("Density: "+density); 
+saveAsTextTA.append("Tempo: "+selectedTempo); 
+
+return saveAsTextTA;
+}//end method loadMelodyLine
+
+
+
+
+
+
+
+
